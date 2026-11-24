@@ -47,6 +47,13 @@ Meko is the only memory the shared side has. Remove it and you get the left half
 
 About 1,000 Meko calls per run. Context that reached a decision averaged 32 tokens, against roughly 2,980 for the window of raw events an agent would otherwise have to read (estimated at 4 characters per token). Meko's own metrics reported 70% token savings on the confirmed-patterns datapack.
 
+## What is real and what is simulated
+
+- **Real:** every Meko call. Each run creates its own datapacks, conversations, memories, promoted patterns, playbook chunks and decision traces in a running Meko, and the token and latency figures come from Meko's own metrics.
+- **Real:** the scoring. Both sides use the same deterministic code and the same 0.7 hold threshold. Nothing is hand-tuned per side.
+- **Simulated:** the bank. Accounts, devices, networks, payees and chat lines are synthetic, from a seeded generator (`server/sim.js`), so every run is reproducible.
+- **Recorded:** the hosted demo. It replays a real run on a fixed clock because a static page has no Meko behind it. Run `npm run dev` beside Meko to watch the race live.
+
 ## How we built it
 
 - `server/sim.js`: a seeded generator. 140 accounts, honest traffic with look-alike anomalies (new phones, VPNs, forgotten passwords, big one-off payments), and three crews that reuse what is expensive (devices, scripts) and rotate what is cheap (mule payees, networks). Wave 2 keeps transfers under each victim's "unusual" amount, and two crews use a fresh device per victim.
