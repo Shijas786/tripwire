@@ -11,6 +11,8 @@
 
 Built for [ContextCon: Remember Everything](https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/). All data is synthetic.
 
+**Demo video (2:26):** [docs/demo.mp4](https://github.com/Shijas786/tripwire/raw/main/docs/demo.mp4)
+
 **Live demo:** https://shijas786.github.io/tripwire/ replays a recorded run against Meko, with every stored decision trace, in the browser. Turn the sound on.
 
 ![The race](docs/screenshots/02-race.png)
